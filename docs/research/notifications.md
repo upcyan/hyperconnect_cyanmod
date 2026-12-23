@@ -30,7 +30,7 @@
 
 ## 2. 仓库一手证据
 
-本地根 `E:\Project Files\hyperconnect_cyanmod` 无 `.git`。与 Aurum807/mi-hyperconnect-lite 的 `v2.3.1` 标签（peel 后提交 `43fe935e9e6fecab446bf5a5f20d8ad1639f1974`）比较：`Cargo.toml` 版本 2.3.1，下列关键源码字节一致（SHA-256）：`crates/core/src/session/device.rs`、`crates/core/src/session/mod.rs`、`crates/core/src/features/mod.rs`、`crates/proto/proto/lyra.proto`、`crates/proto/proto/features.proto`、`crates/app/src/daemon.rs`、README。
+调查在重构前的上游 v2.3.1 工作树进行（当时本地无 `.git`，文件与 [Aurum807/mi-hyperconnect-lite 的 v2.3.1](https://github.com/Aurum807/mi-hyperconnect-lite/tree/v2.3.1) 基线提交 `43fe935e9e6fecab446bf5a5f20d8ad1639f1974` 比较，关键源码一致）。随后 Cyanmod 提交仅重命名日志线程与更新少量品牌/界面行，协议证据未改变。见 [协议实现](https://github.com/upcyan/hyperconnect_cyanmod/tree/main/crates/proto/proto)。
 
 此结论只覆盖比对文件，不宣称整个工作区与上游完全相同。`THIRD_PARTY_NOTICES.md:5–13` 将协议及核心互操作归于 HyperClix；后者权属及第三方许可以其原仓库为准。
 
@@ -42,7 +42,7 @@
 | [logical.rs:55–79](../../crates/proto/src/messages/lyra/logical.rs#L55-L79)、[lyra.proto:163–207](../../crates/proto/proto/lyra.proto#L163-L207)、[policy.rs:10–84](../../crates/core/src/session/policy.rs#L10-L84) | 通用逻辑帧为 ServiceRequest/Response、Ack、Close、Sync、Auth、Upgrade；`DeviceService` 是声明。策略对 MiShare 要求 LAN/直连，其余默认 `Any`。 | 通用控制帧没有给通知业务负载格式；扩 Rust 信道不意味着手机愿意推送；LAN 策略更不是通知能力证据。 |
 | [session/mod.rs:33–42](../../crates/core/src/session/mod.rs#L33-L42)、[handle.rs:386–438](../../crates/core/src/session/handle.rs#L386-L438)、[receive/logical.rs:172–200](../../crates/core/src/session/actor/receive/logical.rs#L172-L200)、[actor/logical.rs:163–181](../../crates/core/src/session/actor/logical.rs#L163-L181) | 可打开指定服务并接收回复。入站白名单 `INCOMING` 含相机、MiShare、本地剪贴板等，无通知；未知服务在握手分支忽略或记录。 | **已证实**：开源侧可建立逻辑信道，不等于已有认证后的通知订阅；仅加名字或放行不会自动出现数据。 |
 | [clipboard/mod.rs:1–2](../../crates/core/src/features/clipboard/mod.rs#L1-L2)、[clipboard/mod.rs:296–327](../../crates/core/src/features/clipboard/mod.rs#L296-L327)、[clipboard/mod.rs:360–434](../../crates/core/src/features/clipboard/mod.rs#L360-L434) | 剪贴板走单独的 `pcmanager:universalClipboard`、手机剪贴板服务、MessageCenter topic 和 SDK 通道，要检查手机能力位；内容由 `ClipboardContent`、`send_text` 等驱动。 | 剪贴板是显式复制同步，不捕获通知。**推断**：把通知正文塞进现有 `send_text` 不能声称实现监听或自动同步。 |
-| [daemon.rs:31–85](../../crates/app/src/daemon.rs#L31-L85)、[daemon.rs:281–325](../../crates/app/src/daemon.rs#L281-L325)、[popup_win32.rs:1–4](../../crates/app/src/popup_win32.rs#L1-L4)、[popup_win32.rs:43–64](../../crates/app/src/popup_win32.rs#L43-L64) | 守护进程编排登录、互传、剪贴板；会话选项用默认值（启用通知声明）。`DaemonEvent` 没有通知流；`ClipboardToast` 属剪贴板；Win32 弹窗更新只有传输、剪贴板、确认接收等。 | 已有弹窗是**本机事件提示**，不是 Android 通知监听器；只可借鉴非抢焦点、不占任务栏的思路，需另设通知事件与交互。 |
+| [daemon.rs:事件接口](../../crates/app/src/daemon.rs#L31-L85)、[daemon.rs:会话编排](../../crates/app/src/daemon.rs#L281-L340)、[popup_win32.rs:原生卡片更新](../../crates/app/src/popup_win32.rs#L43-L66) | 守护进程编排登录、互传、剪贴板；会话选项用默认值（启用通知声明）。`DaemonEvent` 没有通知流；`ClipboardToast` 属剪贴板；Win32 弹窗更新只有传输、剪贴板、确认接收等。 | 已有弹窗是**本机事件提示**，不是 Android 通知监听器；只可借鉴非抢焦点、不占任务栏的思路，需另设通知事件与交互。 |
 
 ## 3. 上游与官方能力：事实和边界
 
