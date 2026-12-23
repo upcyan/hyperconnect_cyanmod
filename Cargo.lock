@@ -1880,6 +1880,34 @@ dependencies = [
 ]
 
 [[package]]
+name = "hyperconnect_cyanmod"
+version = "2.4.0-cyanmod.1"
+dependencies = [
+ "ab_glyph",
+ "anyhow",
+ "arboard",
+ "clap",
+ "directories",
+ "eframe",
+ "egui",
+ "if-addrs",
+ "image",
+ "mi-core",
+ "open",
+ "qrcode",
+ "raw-window-handle",
+ "rfd",
+ "serde",
+ "serde_json",
+ "subtle",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "tray-icon",
+ "uuid",
+]
+
+[[package]]
 name = "icu_collections"
 version = "2.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2361,7 +2389,7 @@ dependencies = [
 
 [[package]]
 name = "mi-core"
-version = "2.3.1"
+version = "2.4.0-cyanmod.1"
 dependencies = [
  "aes-gcm",
  "anyhow",
@@ -2399,36 +2427,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "mi-hyperconnect"
-version = "2.3.1"
-dependencies = [
- "ab_glyph",
- "anyhow",
- "arboard",
- "clap",
- "directories",
- "eframe",
- "egui",
- "if-addrs",
- "image",
- "mi-core",
- "open",
- "qrcode",
- "raw-window-handle",
- "rfd",
- "serde",
- "serde_json",
- "subtle",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "tray-icon",
- "uuid",
-]
-
-[[package]]
 name = "mi-proto"
-version = "2.3.1"
+version = "2.4.0-cyanmod.1"
 dependencies = [
  "aes-gcm",
  "anyhow",
@@ -4589,6 +4589,33 @@ name = "typenum"
 version = "1.20.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+
+[[package]]
+name = "ui-preview"
+version = "2.4.0-cyanmod.1"
+dependencies = [
+ "ab_glyph",
+ "anyhow",
+ "arboard",
+ "directories",
+ "eframe",
+ "egui",
+ "if-addrs",
+ "image",
+ "mi-core",
+ "open",
+ "qrcode",
+ "raw-window-handle",
+ "rfd",
+ "serde",
+ "serde_json",
+ "subtle",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "tray-icon",
+ "uuid",
+]
 
 [[package]]
 name = "unicase"

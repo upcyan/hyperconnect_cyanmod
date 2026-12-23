@@ -1,11 +1,11 @@
 [package]
-name = "mi-hyperconnect"
+name = "hyperconnect_cyanmod"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
-description = "Mi HyperConnect Lite (Rust Edition) — standalone cross-platform Windows & Linux client"
+description = "HyperConnect Cyanmod — independent Rust desktop client for Xiaomi cross-device file transfer and clipboard sync"
 
 [[bin]]
 name = "mi-hyperconnect"

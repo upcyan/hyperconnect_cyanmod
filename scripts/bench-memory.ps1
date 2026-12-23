@@ -1,9 +1,9 @@
 <#
 .SYNOPSIS
-    Reproducible memory & CPU benchmark for mi-hyperconnect-rs (Windows).
+    Reproducible memory & CPU benchmark for HyperConnect Cyanmod (Windows).
 .DESCRIPTION
     Captures Working Set, Private Working Set (WorkingSet - Private), Commit Size (PrivateMemorySize64),
-    and cumulative CPU seconds for mi-hyperconnect.exe and any legacy/official Xiaomi interconnect processes.
+    and cumulative CPU seconds for mi-hyperconnect.exe (Cargo bin of Cyanmod) and any legacy/official Xiaomi interconnect processes.
     Recommended premise: run after 5 minutes idle post-boot or 60 seconds after closing Settings window.
 #>
 param(
@@ -12,7 +12,7 @@ param(
 )
 
 $ErrorActionPreference = "SilentlyContinue"
-$targetNames = @("mi-hyperconnect", "MiHyperConnectLite", "MiPcContinuity", "MiPcContinuityService", "micont_service", "MiHyperConnect")
+$targetNames = @("mi-hyperconnect", "MiPcContinuity", "MiPcContinuityService", "micont_service")
 
 function Get-Snapshot {
     $rows = @()

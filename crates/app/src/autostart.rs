@@ -80,7 +80,7 @@ pub fn set_enabled(enabled: bool) -> Result<()> {
     #[cfg(target_os = "windows")]
     {
         let key = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run";
-        let name = "MiHyperConnectLite";
+        let name = "HyperConnectCyanmod";
         if enabled {
             let cmd = format!("\"{}\" --daemon", exe.display());
             let (status, stderr) =
@@ -109,11 +109,11 @@ pub fn set_enabled(enabled: bool) -> Result<()> {
             })
             .ok_or_else(|| anyhow::anyhow!("cannot locate ~/.config"))?;
         let dir = base.join("autostart");
-        let file = dir.join("mi-hyperconnect.desktop");
+        let file = dir.join("hyperconnect-cyanmod.desktop");
         if enabled {
             std::fs::create_dir_all(&dir)?;
             let content = format!(
-                "[Desktop Entry]\nType=Application\nName=Mi HyperConnect Lite\nExec=\"{}\" --daemon\nX-GNOME-Autostart-enabled=true\nNoDisplay=false\n",
+                "[Desktop Entry]\nType=Application\nName=HyperConnect Cyanmod\nExec=\"{}\" --daemon\nX-GNOME-Autostart-enabled=true\nNoDisplay=false\n",
                 exe.display()
             );
             std::fs::write(file, content)?;

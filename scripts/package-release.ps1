@@ -1,5 +1,5 @@
-﻿param(
-    [string]$Version = "2.3.1",
+param(
+    [string]$Version = "2.4.0-cyanmod.1",
     [string]$DistRoot = "",
     [switch]$SkipBuild,
     [switch]$AllowStale
@@ -126,7 +126,7 @@ if ($exeVersionOut -cne $expectedVersionLine -and $exeVersionOut -cne $Version) 
     throw "Binary version mismatch: '$exe --version' reported '$exeVersionOut', expected '$expectedVersionLine' (for -Version '$Version')"
 }
 
-$pkgName = "MiHyperConnectLite-v$Version-win64"
+$pkgName = "HyperConnect-Cyanmod-v$Version-win64"
 $pkgDir = Join-Path $DistRoot $pkgName
 $zipPath = Join-Path $DistRoot "$pkgName.zip"
 $sumPath = Join-Path $DistRoot "SHA256SUMS.txt"
@@ -158,7 +158,7 @@ function Write-BatNoBom([string]$Path, [string]$Content) {
     [System.IO.File]::WriteAllText($Path, $Content, $utf8NoBom)
 }
 
-Write-BatNoBom "$pkgDir\启动小米互联轻量版.bat" @'
+Write-BatNoBom "$pkgDir\启动 HyperConnect Cyanmod.bat" @'
 @echo off
 chcp 65001 >nul
 start "" "%~dp0mi-hyperconnect.exe"
@@ -180,8 +180,8 @@ start "" "%~dp0mi-hyperconnect.exe" --send-ui %*
 param([switch]$Remove)
 $ErrorActionPreference = "Stop"
 $exe = Join-Path (Split-Path $PSScriptRoot -Parent) "mi-hyperconnect.exe"
-$ruleInTcp = "MiHyperConnectLite-Rust-TCP"
-$ruleInUdp = "MiHyperConnectLite-Rust-UDP"
+$ruleInTcp = "HyperConnectCyanmod-Rust-TCP"
+$ruleInUdp = "HyperConnectCyanmod-Rust-UDP"
 
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $isAdmin) {
@@ -214,17 +214,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\config-firewal
 Write-BatNoBom "$pkgDir\一键卸载还原.bat" @'
 @echo off
 chcp 65001 >nul
-echo 正在停止小米互联轻量版并移除开机自启与右键菜单项...
+echo 正在停止 HyperConnect Cyanmod 并移除旧版入口...
 taskkill /IM mi-hyperconnect.exe /F >nul 2>&1
-reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v MiHyperConnectLite /f >nul 2>&1
-reg delete "HKCU\Software\Classes\*\shell\MiHyperConnectLiteSend" /f >nul 2>&1
-reg delete "HKCU\Software\Classes\Directory\shell\MiHyperConnectLiteSend" /f >nul 2>&1
-if exist "%APPDATA%\Microsoft\Windows\SendTo\小米互联发送.lnk" del /f /q "%APPDATA%\Microsoft\Windows\SendTo\小米互联发送.lnk" >nul 2>&1
-echo 已停止进程并移除开机自启、右键菜单与「发送到」入口。
+reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v HyperConnectCyanmod /f >nul 2>&1
+reg delete "HKCU\Software\Classes\*\shell\HyperConnectCyanmodSend" /f >nul 2>&1
+reg delete "HKCU\Software\Classes\Directory\shell\HyperConnectCyanmodSend" /f >nul 2>&1
+if exist "%APPDATA%\Microsoft\Windows\SendTo\HyperConnect Cyanmod 发送.lnk" del /f /q "%APPDATA%\Microsoft\Windows\SendTo\HyperConnect Cyanmod 发送.lnk" >nul 2>&1
+echo 已停止进程并移除开机自启、旧右键菜单与「发送到」入口。
 echo 如曾添加防火墙规则，可右键管理员运行 scripts\config-firewall.ps1 -Remove 移除。
 echo 如需清理本地账号凭证、配置与日志，请手动删除：
-echo   %LOCALAPPDATA%\aurum807\mi-hyperconnect-lite
-echo   %APPDATA%\aurum807\mi-hyperconnect-lite
+echo   %LOCALAPPDATA%\upcyan\hyperconnect-cyanmod
+echo   %APPDATA%\upcyan\hyperconnect-cyanmod
 pause
 '@
 

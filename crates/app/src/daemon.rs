@@ -456,7 +456,7 @@ where
     let (evt_tx, evt_rx) = mpsc::sync_channel::<DaemonEvent>(256);
 
     std::thread::Builder::new()
-        .name("mi-hyperconnect-runtime".into())
+        .name("hyperconnect-cyanmod-runtime".into())
         .spawn(move || {
             let rt = tokio::runtime::Builder::new_multi_thread()
                 .worker_threads(2)
@@ -505,7 +505,7 @@ where
                         );
                         if let Some(legacy_dir) = paths::legacy_v1_data_dir() {
                             emit_cleanup(DaemonEvent::Log(format!(
-                                "检测到旧版 v1.x 数据目录（{}）：v2.x 使用独立目录，不会自动迁移；如不再使用可手动删除。开机自启项同名 MiHyperConnectLite 会自动指向当前版本。",
+                                "检测到旧版 v1.x 数据目录（{}）：v2.x 使用独立目录，不会自动迁移；如不再使用可手动删除。旧版自启项不会自动迁移；请按新版本说明启用自启。",
                                 legacy_dir.display()
                             )));
                         }

@@ -4,7 +4,7 @@ use directories::ProjectDirs;
 use std::path::PathBuf;
 
 pub fn project_dirs() -> Option<ProjectDirs> {
-    ProjectDirs::from("io", "aurum807", "mi-hyperconnect-lite")
+    ProjectDirs::from("io", "upcyan", "hyperconnect-cyanmod")
 }
 
 fn try_fallback_dir() -> Result<PathBuf> {
@@ -15,7 +15,7 @@ fn try_fallback_dir() -> Result<PathBuf> {
         {
             let rt = PathBuf::from(runtime);
             if rt.is_absolute() {
-                return Ok(rt.join("mi-hyperconnect-lite"));
+                return Ok(rt.join("hyperconnect-cyanmod"));
             }
         }
         anyhow::bail!(
@@ -28,13 +28,13 @@ fn try_fallback_dir() -> Result<PathBuf> {
             && !local.is_empty()
         {
             return Ok(PathBuf::from(local)
-                .join("aurum807")
-                .join("mi-hyperconnect-lite"));
+                .join("upcyan")
+                .join("hyperconnect-cyanmod"));
         }
         if let Some(home) = std::env::var_os("USERPROFILE")
             && !home.is_empty()
         {
-            return Ok(PathBuf::from(home).join(".mi-hyperconnect-lite"));
+            return Ok(PathBuf::from(home).join(".hyperconnect-cyanmod"));
         }
         anyhow::bail!(
             "cannot resolve private application directory: LOCALAPPDATA and USERPROFILE are unset"

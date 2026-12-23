@@ -610,7 +610,7 @@ pub fn spawn_daemon_detached() -> Result<()> {
 }
 
 pub fn spawn_settings_window() {
-    if crate::win32_window::focus_existing_window_by_title("小米互联轻量版") {
+    if crate::win32_window::focus_existing_window_by_title("HyperConnect Cyanmod") {
         return;
     }
     let Ok(exe) = std::env::current_exe() else {
@@ -632,8 +632,7 @@ pub fn spawn_settings_window() {
 /// Focus an existing Send Window or spawn a new `--send-ui` process.
 /// Never calls back into `ping_existing_send` so IPC `open_send` cannot recurse.
 pub fn focus_or_spawn_send_window(files: &[PathBuf]) {
-    if crate::win32_window::focus_existing_window_by_title("发送文件 · 小米互联轻量版")
-    {
+    if crate::win32_window::focus_existing_window_by_title("发送文件 · HyperConnect Cyanmod") {
         return;
     }
     let Ok(exe) = std::env::current_exe() else {

@@ -26,7 +26,7 @@ use ui::{MiApp, Screen, SendUiMode};
 #[command(
     name = "mi-hyperconnect",
     version,
-    about = "Mi HyperConnect Lite (Rust Edition)"
+    about = "HyperConnect Cyanmod — independent Xiaomi device transfer and clipboard client"
 )]
 struct Cli {
     /// Run lightweight background host (daemon + tray + native popups, ~22 MB RAM).
@@ -155,7 +155,7 @@ fn main() -> Result<()> {
     if let Some(files) = cli.send_ui {
         let Some(_send_guard) = single_instance::acquire_send() else {
             // Coalesce multi-select Explorer invocations into the single open Send Window.
-            let _ = win32_window::focus_existing_window_by_title("发送文件 · 小米互联轻量版");
+            let _ = win32_window::focus_existing_window_by_title("发送文件 · HyperConnect Cyanmod");
             let _ = ipc::ping_existing_send(&files);
             return Ok(());
         };
@@ -177,7 +177,7 @@ fn main() -> Result<()> {
     // Normal launch / --settings: single settings window instance.
     if cli.preview_step.is_none() {
         let Some(_settings_guard) = single_instance::acquire_settings() else {
-            let _ = win32_window::focus_existing_window_by_title("小米互联轻量版");
+            let _ = win32_window::focus_existing_window_by_title("HyperConnect Cyanmod");
             let _ = ipc::ping_existing_show();
             return Ok(());
         };
@@ -233,9 +233,9 @@ fn open_gui(
     _guard: impl Send + 'static,
 ) -> Result<()> {
     let title = if initial_screen == Screen::SendFiles {
-        "发送文件 · 小米互联轻量版"
+        "发送文件 · HyperConnect Cyanmod"
     } else {
-        "小米互联轻量版"
+        "HyperConnect Cyanmod"
     };
     let win_h = match initial_screen {
         Screen::SendFiles => send_mode.window_height(),

@@ -1,6 +1,6 @@
-//! Lightweight native Win32 rounded-corner Light-Mode floating popups
-//! for MiShare transfer progress and clipboard sync notifications.
-//! Uses Per-Monitor V2 native DPI + grayscale mask text compositing (zero ClearType fringes,
+//! Lightweight native Win32 Cyanmod floating cards (deep-ocean teal accent).
+//! for MiShare transfer progress, incoming-file confirmation and clipboard sync notifications.
+//! Uses Per-Monitor V2 native DPI + black-box glyph coverage text compositing (zero ClearType fringes,
 //! zero alpha holes, razor-sharp on 100%-250% scaling), ~0.5 MB RAM, never steals focus.
 
 use crate::daemon::TransferSnapshot;
@@ -746,7 +746,7 @@ mod imp {
             (out_x * out_x + out_y * out_y).sqrt() + qx.max(qy).min(0.0) - r
         }
 
-        /// Soft shadow + crisp Light-Mode rounded card (`#FFFFFF` + `#CBD5E1` border).
+        /// Soft ocean-tinted shadow + crisp Cyanmod rounded card (`#FFFFFF` + `#D6E3E7` border).
         fn draw_card(
             &mut self,
             left: f32,
@@ -767,13 +767,13 @@ mod imp {
                     let sd_sh = Self::sd_round_rect(px, py - 3.0, cx, cy, hw, hh, radius);
                     if sd_sh < 11.0 && sd_sh > -1.0 {
                         let sh_a = (1.0 - sd_sh.max(0.0) / 11.0).powi(2) * 0.13;
-                        self.blend_px(x, y, 15, 23, 42, sh_a);
+                        self.blend_px(x, y, 8, 35, 45, sh_a);
                     }
                     let sd = Self::sd_round_rect(px, py, cx, cy, hw, hh, radius);
                     let cov = (0.75 - sd).clamp(0.0, 1.0);
                     if cov > 0.0 {
                         if sd >= -border_w - 0.5 {
-                            self.blend_px(x, y, 203, 213, 225, cov);
+                            self.blend_px(x, y, 214, 227, 231, cov);
                         }
                         let inner_cov = (0.75 - (sd + border_w)).clamp(0.0, 1.0);
                         if inner_cov > 0.0 {
@@ -892,7 +892,7 @@ mod imp {
                     let a = (raw[i + 3] as f32 / 255.0) * cov;
                     self.blend_px(x0 + px, y0 + py, r, g, b, a);
                     if sd >= -border_w - 0.5 && sd <= 0.5 {
-                        self.blend_px(x0 + px, y0 + py, 203, 213, 225, cov * 0.85);
+                        self.blend_px(x0 + px, y0 + py, 214, 227, 231, cov * 0.85);
                     }
                 }
             }
@@ -1488,7 +1488,7 @@ mod imp {
             badge_w.min((card_w - mx * 2.0).max(1.0)),
             25.0 * s,
             12.5 * s,
-            (239, 246, 255),
+            (221, 245, 248),
         );
         cv.draw_text(
             font,
@@ -1501,7 +1501,7 @@ mod imp {
             },
             badge_px.round() as i32,
             true,
-            (24, 119, 242),
+            (6, 116, 132),
             DT_CENTER | DT_VCENTER | DT_SINGLELINE,
         );
         cv.draw_text(
@@ -1515,7 +1515,7 @@ mod imp {
             },
             peer_px.round() as i32,
             true,
-            (15, 23, 42),
+            (16, 42, 51),
             DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS,
         );
 
@@ -1530,7 +1530,7 @@ mod imp {
             },
             (15.5 * s).round() as i32,
             true,
-            (30, 41, 59),
+            (16, 42, 51),
             DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS,
         );
 
@@ -1556,7 +1556,7 @@ mod imp {
             meta_rect,
             (13.0 * s).round() as i32,
             false,
-            (100, 116, 139),
+            (112, 136, 146),
             DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS,
         );
 
@@ -1568,8 +1568,8 @@ mod imp {
             (decline_rect.right - decline_rect.left) as f32,
             (decline_rect.bottom - decline_rect.top) as f32,
             8.0 * s,
-            (241, 245, 249),
-            Some((203, 213, 225)),
+            (238, 244, 246),
+            Some((214, 227, 231)),
             (1.0 * s).max(1.0),
         );
         cv.draw_text(
@@ -1578,7 +1578,7 @@ mod imp {
             decline_rect,
             (14.0 * s).round() as i32,
             true,
-            (51, 65, 85),
+            (68, 95, 105),
             DT_CENTER | DT_VCENTER | DT_SINGLELINE,
         );
 
@@ -1588,7 +1588,7 @@ mod imp {
             (accept_rect.right - accept_rect.left) as f32,
             (accept_rect.bottom - accept_rect.top) as f32,
             8.0 * s,
-            (24, 119, 242),
+            (6, 116, 132),
         );
         cv.draw_text(
             font,
@@ -1659,18 +1659,18 @@ mod imp {
         cv.draw_card(l, t, card_w, card_h, radius, (1.0 * s).max(1.0));
 
         let accent = if tr.failed {
-            (220, 38, 38)
+            (196, 58, 76)
         } else if tr.done {
-            (22, 163, 74)
+            (5, 117, 92)
         } else {
-            (24, 119, 242)
+            (6, 116, 132)
         };
         let badge_bg = if tr.failed {
-            (254, 242, 242)
+            (253, 233, 237)
         } else if tr.done {
-            (230, 247, 237)
+            (224, 246, 239)
         } else {
-            (239, 246, 255)
+            (221, 245, 248)
         };
 
         // Short direction pill ("发送" / "接收") — always sized to fit text cleanly.
@@ -1710,7 +1710,7 @@ mod imp {
             },
             peer_px.round() as i32,
             true,
-            (15, 23, 42),
+            (16, 42, 51),
             DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS,
         );
 
@@ -1726,7 +1726,7 @@ mod imp {
             },
             (20.0 * s).round() as i32,
             false,
-            (148, 163, 184),
+            (112, 136, 146),
             DT_CENTER | DT_VCENTER | DT_SINGLELINE,
         );
 
@@ -1756,9 +1756,9 @@ mod imp {
             (15.5 * s).round() as i32,
             true,
             if tr.failed {
-                (185, 28, 28)
+                (196, 58, 76)
             } else {
-                (30, 41, 59)
+                (16, 42, 51)
             },
             DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS,
         );
@@ -1783,7 +1783,7 @@ mod imp {
         let bar_t = t + 86.0 * s;
         let bar_w = card_w - 32.0 * s;
         let bar_h = 8.0 * s;
-        cv.fill_round_rect(bar_l, bar_t, bar_w, bar_h, bar_h * 0.5, (226, 232, 240));
+        cv.fill_round_rect(bar_l, bar_t, bar_w, bar_h, bar_h * 0.5, (229, 237, 240));
         if ratio > 0.01 {
             cv.fill_round_rect(
                 bar_l,
@@ -1834,14 +1834,14 @@ mod imp {
             .clamp(min_card_w, max_card_w)
             .round();
         let accent = if is_outgoing {
-            (24, 119, 242)
+            (6, 116, 132)
         } else {
-            (22, 163, 74)
+            (5, 117, 92)
         };
         let badge_bg = if is_outgoing {
-            (239, 246, 255)
+            (221, 245, 248)
         } else {
-            (230, 247, 237)
+            (224, 246, 239)
         };
         let preview_text = if payload.preview.trim().is_empty() {
             "(空白内容)"
@@ -1918,7 +1918,7 @@ mod imp {
             },
             title_px.round() as i32,
             true,
-            (15, 23, 42),
+            (16, 42, 51),
             DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS,
         );
 
@@ -1952,7 +1952,7 @@ mod imp {
             },
             (19.5 * s).round() as i32,
             false,
-            (148, 163, 184),
+            (112, 136, 146),
             DT_CENTER | DT_VCENTER | DT_SINGLELINE,
         );
 
@@ -1966,8 +1966,8 @@ mod imp {
             box_w,
             box_h,
             8.0 * s,
-            (248, 250, 252),
-            Some((226, 232, 240)),
+            (244, 248, 249),
+            Some((229, 237, 240)),
             (1.0 * s).max(1.0),
         );
 
@@ -1999,7 +1999,7 @@ mod imp {
                 },
                 (16.0 * s).round() as i32,
                 true,
-                (15, 23, 42),
+                (16, 42, 51),
                 DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS,
             );
             let sub = if payload.meta.is_empty() {
@@ -2018,7 +2018,7 @@ mod imp {
                 },
                 (13.5 * s).round() as i32,
                 false,
-                (100, 116, 139),
+                (112, 136, 146),
                 DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS,
             );
         } else {
@@ -2033,7 +2033,7 @@ mod imp {
                 },
                 body_font_px,
                 false,
-                (30, 41, 59),
+                (16, 42, 51),
                 DT_LEFT | DT_WORDBREAK | DT_EDITCONTROL | DT_END_ELLIPSIS,
             );
         }
@@ -2055,7 +2055,7 @@ mod imp {
             },
             (13.0 * s).round() as i32,
             false,
-            (148, 163, 184),
+            (112, 136, 146),
             DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS,
         );
 
@@ -2080,7 +2080,7 @@ mod imp {
                 unsafe extern "system" {
                     fn GetCurrentThreadId() -> u32;
                 }
-                let class_name = wide("MiHyperConnectPopupWnd");
+                let class_name = wide("HyperConnectCyanmodPopupWnd");
                 // SAFETY: `class_name` is NUL-terminated UTF-16 and lives for the thread lifetime.
                 unsafe {
                     let inst = GetModuleHandleW(core::ptr::null());

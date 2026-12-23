@@ -1,4 +1,4 @@
-//! Cross-platform system tray icon matching Mi HyperConnect Lite's `logo.svg`.
+//! Cross-platform system tray icon matching Cyanmod's original `logo.svg`.
 //! On Windows, attaches NO right-click popup menu in either mode so:
 //!   - DoubleClick mode: left double-click opens Settings; right-click does nothing.
 //!   - RightClick mode : single right-click (button up) directly opens Settings.
@@ -61,8 +61,8 @@ fn should_open_hub(mode: TrayOpenMode, event: &TrayIconEvent) -> bool {
 
 fn tooltip_for_mode(mode: TrayOpenMode) -> &'static str {
     match mode {
-        TrayOpenMode::DoubleClick => "小米互联轻量版（左键双击打开设置）",
-        TrayOpenMode::RightClick => "小米互联轻量版（右键单击打开设置）",
+        TrayOpenMode::DoubleClick => "HyperConnect Cyanmod（双击打开设置）",
+        TrayOpenMode::RightClick => "HyperConnect Cyanmod（右键打开设置）",
     }
 }
 
@@ -138,7 +138,7 @@ impl AppTray {
             let menu = Menu::new();
             let send_item = MenuItem::new("发送文件...", true, None);
             let open_item = MenuItem::new("功能与设置...", true, None);
-            let quit_item = MenuItem::new("退出小米互联轻量版", true, None);
+            let quit_item = MenuItem::new("退出 HyperConnect Cyanmod", true, None);
             let ids = LinuxMenuIds {
                 send: send_item.id().clone(),
                 open: open_item.id().clone(),

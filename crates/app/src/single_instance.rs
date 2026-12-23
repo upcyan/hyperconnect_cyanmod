@@ -140,13 +140,13 @@ mod imp {
 }
 
 pub fn acquire_daemon() -> Option<InstanceGuard> {
-    imp::try_acquire("Local\\MiHyperConnectLite_DaemonMutex")
+    imp::try_acquire("Local\\HyperConnectCyanmod_DaemonMutex")
 }
 
 pub fn acquire_settings() -> Option<InstanceGuard> {
-    imp::try_acquire("Local\\MiHyperConnectLite_SettingsMutex")
+    imp::try_acquire("Local\\HyperConnectCyanmod_SettingsMutex")
 }
 
 pub fn acquire_send() -> Option<InstanceGuard> {
-    imp::try_acquire("Local\\MiHyperConnectLite_SendMutex")
+    imp::try_acquire("Local\\HyperConnectCyanmod_SendMutex")
 }

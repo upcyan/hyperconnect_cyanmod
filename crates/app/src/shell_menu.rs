@@ -1,6 +1,6 @@
 //! Windows Explorer integration:
-//! - Second-layer classic context menu ("显示更多选项" -> "用小米互联发送")
-//! - First-layer "发送到" (`SendTo\小米互联发送.lnk`)
+//! - Second-layer classic context menu ("显示更多选项" -> "用 HyperConnect Cyanmod 发送")
+//! - First-layer "发送到" (`SendTo\HyperConnect Cyanmod 发送.lnk`)
 //!
 //! Uses pure Win32 Registry API (`advapi32`) so `*` in `HKCU\Software\Classes\*\shell`
 //! is never misinterpreted as a shell wildcard.
@@ -133,10 +133,10 @@ mod imp {
     const ERROR_SUCCESS: i32 = 0;
     const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
-    const MENU_LABEL: &str = "用小米互联发送";
-    const STAR_SUBKEY: &str = r"Software\Classes\*\shell\MiHyperConnectLiteSend";
-    const DIR_SUBKEY: &str = r"Software\Classes\Directory\shell\MiHyperConnectLiteSend";
-    const SENDTO_NAME: &str = "小米互联发送.lnk";
+    const MENU_LABEL: &str = "用 HyperConnect Cyanmod 发送";
+    const STAR_SUBKEY: &str = r"Software\Classes\*\shell\HyperConnectCyanmodSend";
+    const DIR_SUBKEY: &str = r"Software\Classes\Directory\shell\HyperConnectCyanmodSend";
+    const SENDTO_NAME: &str = "HyperConnect Cyanmod 发送.lnk";
 
     #[link(name = "advapi32")]
     unsafe extern "system" {

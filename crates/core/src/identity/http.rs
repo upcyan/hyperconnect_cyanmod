@@ -50,7 +50,7 @@ pub(super) fn build_no_redirect_client(timeout: Duration) -> Result<Client> {
         .connect_timeout(timeout.min(Duration::from_secs(10)))
         .timeout(timeout)
         .user_agent(format!(
-            "MiHyperConnectLite/{} ({})",
+            "HyperConnectCyanmod/{} ({})",
             env!("CARGO_PKG_VERSION"),
             std::env::consts::OS
         ))
@@ -73,7 +73,7 @@ pub(super) fn build_trusted_client_with_cookies(
         .connect_timeout(timeout.min(Duration::from_secs(10)))
         .timeout(timeout)
         .user_agent(format!(
-            "MiHyperConnectLite/{} ({})",
+            "HyperConnectCyanmod/{} ({})",
             env!("CARGO_PKG_VERSION"),
             std::env::consts::OS
         ));

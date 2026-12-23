@@ -65,7 +65,7 @@ impl DiagnosticReport {
     pub fn to_feedback_markdown(&self) -> String {
         let mut out = String::new();
         out.push_str(&format!(
-            "### 小米互联轻量版日志诊断报告 (v{})\n\n",
+            "### HyperConnect Cyanmod 日志诊断报告 (v{})\n\n",
             sanitize_markdown_inline(&self.app_version)
         ));
         out.push_str(&format!(
@@ -1146,13 +1146,12 @@ pub fn run_diagnostics(config: &AppConfig) -> DiagnosticReport {
             env_notes.push("原版小米互联服务冲突检查：未检测到残留运行".into());
         }
         match has_windows_firewall_rule() {
-            Some(true) => {
-                env_notes.push("Windows 防火墙规则：已检测到 mi-hyperconnect 放行规则".into())
-            }
+            Some(true) => env_notes
+                .push("Windows 防火墙规则：已检测到 Cyanmod / mi-hyperconnect 放行规则".into()),
             Some(false) => {
                 extra_issues.push(DiagnosticIssue {
                     severity: Severity::Warn,
-                    title: "未检测到 mi-hyperconnect 防火墙入站放行规则".into(),
+                    title: "未检测到 Cyanmod / mi-hyperconnect 防火墙入站放行规则".into(),
                     count: 1,
                     evidence: "netsh advfirewall 未检索到包含 mi-hyperconnect 的规则".into(),
                     cause: "若 Windows 防火墙启用且网络为默认拒绝入站，手机/平板向电脑发文件时 TCP 连接可能超时。".into(),
@@ -1283,7 +1282,12 @@ fn has_windows_firewall_rule() -> Option<bool> {
         &["advfirewall", "firewall", "show", "rule", "name=all"],
     )?;
     let lower = stdout.to_ascii_lowercase();
-    Some(lower.contains("mi-hyperconnect") || lower.contains("mihyperconnect"))
+    Some(
+        lower.contains("mi-hyperconnect")
+            || lower.contains("mihyperconnect")
+            || lower.contains("hyperconnectcyanmod")
+            || lower.contains("hyperconnect-cyanmod"),
+    )
 }
 
 /// Synthetic preview report used by `--preview-step 4` so screenshots never leak personal logs.
@@ -1296,7 +1300,7 @@ pub fn demo_report() -> DiagnosticReport {
 2026-12-20T14:14:50Z INFO ui: 已同步来自对端的文本剪贴板。\n";
     analyze_log_text(
         sample,
-        r"C:\Users\Demo\AppData\Local\aurum807\mi-hyperconnect-lite\data\logs\daemon.log".into(),
+        r"C:\Users\Demo\AppData\Local\upcyan\hyperconnect-cyanmod\data\logs\daemon.log".into(),
         18 * 1024,
         vec![
             "可用局域网网卡：以太网 (192.168.1.10)".into(),

@@ -1,0 +1,32 @@
+[package]
+name = "ui-preview"
+version = "2.4.0-cyanmod.1"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "ui-preview"
+path = "src/main.rs"
+
+[dependencies]
+eframe.workspace = true
+egui.workspace = true
+mi-core.workspace = true
+image.workspace = true
+ab_glyph = "0.2.33"
+anyhow.workspace = true
+arboard.workspace = true
+directories.workspace = true
+if-addrs.workspace = true
+open.workspace = true
+qrcode.workspace = true
+raw-window-handle = "0.6"
+rfd.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+subtle.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tray-icon.workspace = true
+uuid.workspace = true

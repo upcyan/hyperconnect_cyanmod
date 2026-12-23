@@ -38,6 +38,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+HyperConnect Cyanmod is an independently branded derivative of Mi HyperConnect Lite. Its cyan bidirectional-mark logo, ocean/signal-cyan interface palette, layout, and Cyanmod naming were introduced by this fork; the MIT notices above continue to apply to upstream code.
+
 No proprietary Xiaomi binaries, DLLs, SDKs, or copyrighted assets are included in this repository or its release packages.
 
 ## skywind3000/kcp
